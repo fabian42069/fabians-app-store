@@ -20,6 +20,7 @@ https://fabian42069.codeberg.page/fabians-app-store/repo?fingerprint=2853411A911
 - **Fabians App Store**: the store itself, so it can update itself
 - **Weegdagboek**: a simple daily weight diary
 - **Fairtaler Translate**: a private translator with extra help for Japanese
+- **Navidrome Wrapped**: your year in music from your own Navidrome server
 
 <details>
 <summary>For developers: how the store works</summary>

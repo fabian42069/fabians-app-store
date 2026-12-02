@@ -45,6 +45,20 @@
       ],
       "sourceCode": "https://codeberg.org/fabian42069/fairtaler-translate",
       "webSite": "https://fabian42069.codeberg.page/fairtaler-translate/"
+    },
+    {
+      "packageName": "nl.fabian42069.navidromewrapped",
+      "name": "Navidrome Wrapped",
+      "summary": "Your year in music from your own Navidrome server",
+      "description": "A Spotify Wrapped–style look back at your year, made from your own Navidrome server.\n\nLog in, choose your libraries and tap through your top songs, artists, albums and genres, your minutes listened, your listening age and more, with your album covers and artist photos. Save the summary as an image.\n\nUses Navidrome's play counts, or your ListenBrainz history for exact numbers. Works with a server at home on http:// too.",
+      "apk": "C:/Users/fabian/Documents/Projecten/navidrome-wrapped/android/app/build/outputs/apk/debug/app-debug.apk",
+      "icon": "icons/wrapped.png",
+      "license": "GPL-3.0-or-later",
+      "categories": [
+        "Multimedia"
+      ],
+      "sourceCode": "https://codeberg.org/fabian42069/navidrome-wrapped",
+      "webSite": "https://fabian42069.codeberg.page/navidrome-wrapped/"
     }
   ]
 }

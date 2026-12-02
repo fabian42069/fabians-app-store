@@ -12,8 +12,8 @@ Recipe (keep it the same for every app):
   * Inside apps (store tiles, the store's own logo, web favicon, app header): the drawing
     inside a rounded mauve frame (the same frame for every app).
 
-Writes into the sibling repos ~/claude/fabians-app-store, ~/claude/Weegdagboek and
-~/claude/fairtaler-translate, at the paths listed in OUTPUTS below.
+Writes into the sibling repos ~/claude/fabians-app-store, ~/claude/Weegdagboek,
+~/claude/fairtaler-translate and ~/claude/navidrome-wrapped, at the paths listed in main() below.
 """
 import os, re, subprocess, tempfile, urllib.parse
 
@@ -48,6 +48,37 @@ APPS = {
                  'M25.3,32.1A1.6,1.6 0 1,0 28.5,32.1A1.6,1.6 0 1,0 25.3,32.1ZM28.5,30.5V34.9A1.7,1.7 0 0,1 26.8,36.6H25.5'],  # g
         box=(15.5, 15, 32.5, 36.6), inframe=(0, 0, 1)),
 }
+
+def _wrapped_drawing():
+    """Navidrome Wrapped: ナビドローム above a wrapped gift with an LP on it.
+    Drawn on a 512 grid (frame 38..474) and scaled onto the 48 grid with one group."""
+    def kana(x, ch):   # one katakana in the box x..x+44, y 80..128
+        return {
+            'ナ': [f'M{x+2} 96H{x+42}', f'M{x+24} 82V100Q{x+23} 118 {x+10} 128'],
+            'ビ': [f'M{x+6} 84V120Q{x+6} 126 {x+14} 126H{x+40}', f'M{x+6} 106L{x+28} 98',
+                   f'M{x+34} 80L{x+37} 88', f'M{x+40} 78L{x+43} 86'],
+            'ド': [f'M{x+14} 80V128', f'M{x+16} 98L{x+30} 106',
+                   f'M{x+32} 80L{x+35} 88', f'M{x+38} 78L{x+41} 86'],
+            'ロ': [f'M{x+6} 88H{x+38}V124H{x+6}Z'],
+            'ー': [f'M{x+2} 104H{x+42}'],
+            'ム': [f'M{x+20} 82Q{x+14} 104 {x+6} 122L{x+38} 118', f'M{x+30} 106L{x+40} 124'],
+        }[ch]
+    text = [p for i, ch in enumerate('ナビドローム') for p in kana(101.5 + 53 * i, ch)]
+    gift = ['M128 272H384V424A14 14 0 0 1 370 438H142A14 14 0 0 1 128 424Z',            # box
+            'M118 222H394A12 12 0 0 1 406 234V262A12 12 0 0 1 394 274H118A12 12 0 0 1 106 262V234A12 12 0 0 1 118 222Z',  # lid
+            'M256 222V295M256 415V438',                                                    # ribbon
+            'M256 222C222 160 160 172 182 204C194 220 232 222 256 222',                    # bow
+            'M256 222C290 160 352 172 330 204C318 220 280 222 256 222',
+            'M198 355A58 58 0 1 0 314 355A58 58 0 1 0 198 355Z',                           # LP
+            'M238 355A18 18 0 1 0 274 355A18 18 0 1 0 238 355Z',                           # LP label
+            'M218 333A44 44 0 0 1 237 315', 'M294 377A44 44 0 0 1 275 395']                # shine
+    k = 33 / 436
+    return [('g', 7.5 - 38 * k, 7.5 - 38 * k, k, text + gift)]
+
+_K = 33 / 436
+APPS['wrapped'] = dict(
+    drawing=_wrapped_drawing(),
+    box=(7.5 + 62 * _K, 7.5 + 40 * _K, 7.5 + 374 * _K, 7.5 + 400 * _K), inframe=(0, 0, 1))
 
 def placed(app, framed):
     """(items, tx, ty, scale) on the 108 canvas."""
@@ -138,6 +169,15 @@ def main():
                   lambda m: m.group(1) + svg('fairtaler', True, TIGHT).replace('<svg ', '<svg width="32" height="32" ', 1) + m.group(2),
                   page, count=1, flags=re.S)
     write(f'{ft}/index.html', page)
+    # Navidrome Wrapped: launcher icon, logo files and the logo inside the page (with frame)
+    nw = f'{HOME}/navidrome-wrapped'
+    write(f'{nw}/android/app/src/main/res/drawable/ic_launcher_fg.xml', vector('wrapped'))
+    logo = svg('wrapped', True, TIGHT)
+    write(f'{nw}/logo.svg', logo.replace('<svg ', '<svg width="512" height="512" ', 1) + '\n')
+    png('wrapped', True, TIGHT, f'{nw}/logo.png', 512)
+    page = open(f'{nw}/navidrome-wrapped.html', encoding='utf-8').read()
+    page = re.sub(r'const LOGO=`.*?`;', lambda m: 'const LOGO=`' + logo + '`;', page, count=1, flags=re.S)
+    open(f'{nw}/navidrome-wrapped.html', 'w', encoding='utf-8').write(page)
     print('Icons written.')
 
 if __name__ == '__main__':
