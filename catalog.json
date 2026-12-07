@@ -36,8 +36,8 @@
       "packageName": "app.fairtaler.translate",
       "name": "Fairtaler Translate",
       "summary": "A private translator with extra help for Japanese",
-      "description": "Translate between many languages: offline with Mozilla's translator, so your text never leaves your phone, or with an online source of your choice.\n\nExtra help for Japanese: readings and romaji, type in romaji to write Japanese, and draw kanji or kana by hand. Listen to translations with natural voices. Your history and saved translations stay on your phone.\n\nThe offline translator, the Japanese dictionary and the voices are downloaded once, the first time you use them; after that they work offline.",
-      "apk": "C:/Users/fabian/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/6445c6ad-65c8-4339-8502-a11b3e7ea36c/6ab1a866-05f7-4098-82c9-8426680fb7cf/scratch-2026-11-25-3773d0/fairtaler-translate/release/Fairtaler-Translate-1.0.2.apk",
+      "description": "Translate between many languages: offline with Mozilla's translator, so your text never leaves your phone, or with an online source of your choice.\n\nExtra help for Japanese: readings and romaji, type in romaji to write Japanese, and draw kanji or kana by hand. Listen to translations with natural voices. Ask AI about your translation (Mistral AI, Claude, ChatGPT or your own Ollama) when the machine translator misses context.\n\nThe offline translator, the Japanese dictionary and the voices are downloaded once, the first time you use them; after that they work offline.",
+      "apk": "C:/Users/fabian/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/6445c6ad-65c8-4339-8502-a11b3e7ea36c/6ab1a866-05f7-4098-82c9-8426680fb7cf/scratch-2026-11-25-3773d0/fairtaler-translate/release/Fairtaler-Translate-1.0.5.apk",
       "icon": "icons/fairtaler.png",
       "license": "GPL-3.0-or-later",
       "categories": [
