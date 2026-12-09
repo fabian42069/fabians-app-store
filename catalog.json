@@ -23,7 +23,7 @@
       "packageName": "nl.weegdagboek.app",
       "name": "Weegdagboek",
       "summary": "A simple daily weight diary",
-      "description": "Log your weight once a day and see how it changes.\n\nShows a chart with your daily weight and the weekly average, a table of weekly averages and a home-screen widget. Optional sync with your own Nextcloud, and backups as JSON or CSV.\n\nChoose your language in the menu: Dutch, English or Japanese.",
+      "description": "Log your weight once a day and see how it changes.\n\nShows a chart with your daily weight, your weekly averages and a home-screen widget. Optional sync with your own Nextcloud, and backups as JSON or CSV.\n\nChoose your language in the menu: Dutch, English or Japanese.",
       "apk": "C:/Users/fabian/Documents/Projecten/Weegdagboek/android/app/build/outputs/apk/debug/app-debug.apk",
       "icon": "icons/weegdagboek.png",
       "license": "GPL-3.0-or-later",
