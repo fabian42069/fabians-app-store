@@ -13,7 +13,7 @@ Recipe (keep it the same for every app):
     inside a rounded mauve frame (the same frame for every app).
 
 Writes into the sibling repos ~/claude/fabians-app-store, ~/claude/Weegdagboek,
-~/claude/fairtaler-translate and ~/claude/navidrome-wrapped, at the paths listed in main() below.
+~/claude/fairtaler-translate, ~/claude/navidrome-wrapped and ~/claude/telde-days, at the paths listed in main() below.
 """
 import os, re, subprocess, tempfile, urllib.parse
 
@@ -47,6 +47,11 @@ APPS = {
                  'M19.8,28.5V34.5M22.8,30.6L19.8,33.2M21.2,32L23,34.5',                        # k
                  'M25.3,32.1A1.6,1.6 0 1,0 28.5,32.1A1.6,1.6 0 1,0 25.3,32.1ZM28.5,30.5V34.9A1.7,1.7 0 0,1 26.8,36.6H25.5'],  # g
         box=(15.5, 15, 32.5, 36.6), inframe=(0, 0, 1)),
+    'teldedays': dict(
+        drawing=['M13 14H35A3 3 0 0 1 38 17V35A3 3 0 0 1 35 38H13A3 3 0 0 1 10 35V17A3 3 0 0 1 13 14Z',   # calendar
+                 'M10 20.5H38', 'M17 10.5V16.5M31 10.5V16.5',                                           # top bar, rings
+                 'M24 23.5Q24.6 28.4 29.5 29Q24.6 29.6 24 34.5Q23.4 29.6 18.5 29Q23.4 28.4 24 23.5Z'],   # sparkle
+        box=(10, 10.5, 38, 38), inframe=(24 - 24 * 0.66, 24 - 24.25 * 0.66, 0.66), launcher_dp=46.0),
 }
 
 def _wrapped_drawing():
@@ -178,6 +183,8 @@ def main():
     page = open(f'{nw}/navidrome-wrapped.html', encoding='utf-8').read()
     page = re.sub(r'const LOGO=`.*?`;', lambda m: 'const LOGO=`' + logo + '`;', page, count=1, flags=re.S)
     open(f'{nw}/navidrome-wrapped.html', 'w', encoding='utf-8').write(page)
+    # Telde Days: launcher icon (the framed logo in the app header is ic_logo_framed.xml, same drawing)
+    write(f'{HOME}/telde-days/app/src/main/res/drawable/ic_launcher_fg.xml', vector('teldedays'))
     print('Icons written.')
 
 if __name__ == '__main__':
